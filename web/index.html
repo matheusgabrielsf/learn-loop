@@ -1,0 +1,609 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>LearnLoop</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #0d0a14;
+        --surface: #16111f;
+        --line: #2a2139;
+        --text: #f2edfb;
+        --muted: #9a8fb2;
+        --p: #8b5cf6;
+        --p2: #b69cff;
+        box-sizing: border-box;
+        padding-top: env(safe-area-inset-top, 0px);
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+      }
+      html {
+        scroll-padding-top: env(safe-area-inset-top, 0px);
+      }
+      *,
+      *::before,
+      *::after {
+        box-sizing: inherit;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: "DM Sans", system-ui, sans-serif;
+        line-height: 1.5;
+      }
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0 0 auto;
+        height: env(safe-area-inset-top, 0px);
+        background: var(--bg);
+        z-index: 10;
+      }
+      .wrap {
+        max-width: 1040px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+      header {
+        border-bottom: 1px solid var(--line);
+        background: var(--surface);
+      }
+      header .wrap {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 68px;
+      }
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 700;
+        font-size: 21px;
+      }
+      .mark {
+        width: 34px;
+        height: 34px;
+        border-radius: 10px;
+        background: var(--p);
+        display: grid;
+        place-items: center;
+        font-size: 22px;
+        line-height: 1;
+      }
+      .logo i {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--p2);
+        align-self: flex-start;
+        margin-top: 12px;
+      }
+      .right {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        color: var(--muted);
+        font-size: 14px;
+      }
+      .avatar {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        background: #2b2140;
+        color: var(--p2);
+        display: grid;
+        place-items: center;
+        font-weight: 600;
+      }
+      .hero {
+        padding: 44px 0 26px;
+      }
+      h1 {
+        font-size: clamp(30px, 5vw, 46px);
+        line-height: 1.1;
+        margin: 0 0 10px;
+        letter-spacing: -0.02em;
+      }
+      h1 span {
+        color: var(--p);
+      }
+      .hero p {
+        margin: 0;
+        color: var(--muted);
+        max-width: 52ch;
+      }
+      .tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+        padding: 5px;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        width: fit-content;
+        max-width: 100%;
+      }
+      .tab {
+        border: 0;
+        background: none;
+        color: var(--muted);
+        font: inherit;
+        font-weight: 600;
+        font-size: 14px;
+        padding: 10px 16px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        cursor: pointer;
+      }
+      .tab:hover {
+        color: var(--text);
+      }
+      .tab:focus-visible,
+      button:focus-visible,
+      select:focus-visible {
+        outline: 2px solid var(--p2);
+        outline-offset: 2px;
+      }
+      .tab.on {
+        background: #2a1f45;
+        color: var(--p2);
+      }
+      .bars {
+        display: flex;
+        align-items: flex-end;
+        gap: 2px;
+        height: 14px;
+      }
+      .bars b {
+        width: 3px;
+        border-radius: 2px;
+        background: currentColor;
+        opacity: 0.4;
+      }
+      .tab.on .bars b {
+        opacity: 1;
+      }
+      .bars b:nth-child(1) {
+        height: 5px;
+      }
+      .bars b:nth-child(2) {
+        height: 9px;
+      }
+      .bars b:nth-child(3) {
+        height: 14px;
+      }
+      .sep {
+        width: 1px;
+        background: var(--line);
+        margin: 6px 4px;
+      }
+      .ach {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 14px;
+        border-radius: 12px;
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--p2);
+        background: #1d1630;
+      }
+      .ach .mini {
+        width: 38px;
+        height: 5px;
+        border-radius: 3px;
+        background: #34294a;
+        overflow: hidden;
+      }
+      .ach .mini u {
+        display: block;
+        height: 100%;
+        width: 0;
+        background: var(--p);
+        transition: width 0.3s;
+      }
+      .ach small {
+        font-size: 13px;
+        color: var(--muted);
+        font-weight: 600;
+      }
+      .bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin: 34px 0 16px;
+        flex-wrap: wrap;
+      }
+      .bar h2 {
+        font-size: 20px;
+        margin: 0;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .count {
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--muted);
+        background: var(--surface);
+        border: 1px solid var(--line);
+        padding: 2px 9px;
+        border-radius: 99px;
+      }
+      .tools {
+        display: flex;
+        gap: 8px;
+      }
+      select,
+      .shuffle {
+        font: inherit;
+        font-size: 14px;
+        color: var(--text);
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 9px 12px;
+        cursor: pointer;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(285px, 1fr));
+        gap: 18px;
+      }
+      .card {
+        --h: 260;
+        display: flex;
+        flex-direction: column;
+        border-radius: 22px;
+        overflow: hidden;
+        background: linear-gradient(
+          170deg,
+          hsl(var(--h) 42% 24%),
+          hsl(var(--h) 36% 13%)
+        );
+        border: 1px solid hsl(var(--h) 38% 30%);
+        position: relative;
+        min-height: 330px;
+      }
+      .card.done {
+        border-color: var(--p2);
+        box-shadow: 0 0 0 1px var(--p2);
+      }
+      .art {
+        height: 136px;
+        display: grid;
+        place-items: center;
+        font-size: 66px;
+        line-height: 1;
+      }
+      .tag {
+        position: absolute;
+        top: 14px;
+        left: 14px;
+        font-size: 12px;
+        font-weight: 600;
+        background: hsl(var(--h) 40% 12% / 0.7);
+        color: hsl(var(--h) 90% 85%);
+        padding: 3px 10px;
+        border-radius: 99px;
+      }
+      .say {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        width: 32px;
+        height: 32px;
+        border: 0;
+        border-radius: 50%;
+        background: hsl(var(--h) 40% 12% / 0.6);
+        color: hsl(var(--h) 90% 85%);
+        cursor: pointer;
+        font-size: 15px;
+      }
+      .body {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        padding: 6px 20px 16px;
+      }
+      .top {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 10px;
+      }
+      .word {
+        font-size: 26px;
+        font-weight: 700;
+        margin: 0;
+        line-height: 1.2;
+      }
+      .ask {
+        color: hsl(var(--h) 25% 72%);
+        margin: 6px 0 0;
+        font-size: 15px;
+      }
+      .ans {
+        color: #fff;
+        font-weight: 600;
+        font-size: 19px;
+      }
+      .act {
+        margin-top: auto;
+        padding-top: 12px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-top: 1px solid hsl(var(--h) 40% 80% / 0.14);
+      }
+      .act button {
+        border: 0;
+        background: none;
+        font: inherit;
+        font-weight: 600;
+        font-size: 14px;
+        color: var(--p2);
+        cursor: pointer;
+        padding: 6px 0;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .act .ok {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        justify-content: center;
+        padding: 0;
+        color: hsl(var(--h) 40% 80%);
+        background: hsl(var(--h) 40% 80% / 0.12);
+        font-size: 16px;
+      }
+      .card.done .ok {
+        background: var(--p);
+        color: #fff;
+      }
+      .empty {
+        grid-column: 1/-1;
+        color: var(--muted);
+        padding: 30px 0;
+      }
+      footer {
+        margin: 48px 0 28px;
+        padding-top: 20px;
+        border-top: 1px solid var(--line);
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 8px;
+        color: var(--muted);
+        font-size: 13px;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .ach .mini u {
+          transition: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <div class="logo">
+          <div class="mark">∞</div>
+          LearnLoop<i></i>
+        </div>
+        <div class="right">
+          <span>Um pouquinho, todos os dias.</span>
+          <div class="avatar">L</div>
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <section class="hero">
+        <h1>Seu próximo passo começa aqui<span>.</span></h1>
+        <p>
+          Descubra novas palavras, vire os cards e faça o inglês ficar na
+          memória.
+        </p>
+      </section>
+      <div class="tabs" id="tabs">
+        <button class="tab on" data-level="beginner">
+          <span class="bars"><b></b><b></b><b></b></span>Iniciante
+        </button>
+        <button class="tab" data-level="intermediate">
+          <span class="bars"><b></b><b></b><b></b></span>Intermediário
+        </button>
+        <button class="tab" data-level="advanced">
+          <span class="bars"><b></b><b></b><b></b></span>Avançado
+        </button>
+        <span class="sep"></span>
+        <div class="ach" title="Cards que você já domina">
+          🏆<span class="mini"><u id="prog"></u></span
+          ><small id="ach">0/18</small>
+        </div>
+      </div>
+      <div class="bar">
+        <h2>Explore os flashcards <span class="count" id="count"></span></h2>
+        <div class="tools">
+          <select id="cat" aria-label="Categoria"></select>
+          <button class="shuffle" id="shuffle">🔀 Embaralhar</button>
+        </div>
+      </div>
+      <div class="grid" id="grid"></div>
+      <footer>
+        <span>Aprender. Praticar. Repetir.</span
+        ><span>Progresso salvo apenas nesta sessão</span>
+      </footer>
+    </main>
+    <script>
+      const decks = {
+        beginner: [
+          { w: "Hello", t: "Olá", c: "Saudações", e: "👋", h: 268 },
+          { w: "Apple", t: "Maçã", c: "Comida", e: "🍎", h: 12 },
+          { w: "House", t: "Casa", c: "Dia a dia", e: "🏠", h: 150 },
+          { w: "Happy", t: "Feliz", c: "Sentimentos", e: "☀️", h: 42 },
+          { w: "Book", t: "Livro", c: "Dia a dia", e: "📖", h: 222 },
+          { w: "Friend", t: "Amigo", c: "Pessoas", e: "🤝", h: 330 },
+        ],
+        intermediate: [
+          { w: "Although", t: "Embora", c: "Conectivos", e: "🔗", h: 222 },
+          {
+            w: "Look forward to",
+            t: "Aguardar com expectativa",
+            c: "Frases",
+            e: "💬",
+            h: 268,
+          },
+          {
+            w: "Schedule",
+            t: "Agenda, cronograma",
+            c: "Trabalho",
+            e: "🗓️",
+            h: 150,
+          },
+          { w: "Deadline", t: "Prazo final", c: "Trabalho", e: "⏰", h: 12 },
+          {
+            w: "Reach out",
+            t: "Entrar em contato",
+            c: "Frases",
+            e: "📨",
+            h: 330,
+          },
+          {
+            w: "Used to",
+            t: "Costumava (hábito no passado)",
+            c: "Dicas",
+            e: "💡",
+            h: 42,
+          },
+        ],
+        advanced: [
+          { w: "Nevertheless", t: "Contudo", c: "Conectivos", e: "🔗", h: 222 },
+          {
+            w: "Since ou for?",
+            t: "Since marca um ponto no tempo; for marca a duração.",
+            c: "Dicas",
+            e: "💡",
+            h: 42,
+          },
+          {
+            w: "Ubiquitous",
+            t: "Onipresente",
+            c: "Vocabulário",
+            e: "🌐",
+            h: 330,
+          },
+          {
+            w: "Break the ice",
+            t: "Quebrar o gelo",
+            c: "Frases",
+            e: "🧊",
+            h: 190,
+          },
+          { w: "Reluctant", t: "Relutante", c: "Vocabulário", e: "🤔", h: 12 },
+          { w: "Whereas", t: "Ao passo que", c: "Conectivos", e: "⚖️", h: 268 },
+        ],
+      };
+      const total = Object.values(decks).flat().length;
+      const st = {
+        level: "beginner",
+        cat: "all",
+        order: [],
+        flip: new Set(),
+        done: new Set(),
+      };
+      const $ = (id) => document.getElementById(id);
+      function cards() {
+        return decks[st.level].map((c, n) => ({ ...c, id: st.level + n }));
+      }
+      function fill() {
+        const cs = [...new Set(cards().map((c) => c.c))];
+        $("cat").innerHTML =
+          '<option value="all">Todas as categorias</option>' +
+          cs.map((c) => `<option>${c}</option>`).join("");
+        $("cat").value = st.cat;
+      }
+      function draw() {
+        let list = cards().filter((c) => st.cat === "all" || c.c === st.cat);
+        if (st.order.length)
+          list.sort((a, b) => st.order.indexOf(a.id) - st.order.indexOf(b.id));
+        $("count").textContent = list.length + " cards";
+        $("grid").innerHTML = list.length
+          ? list
+              .map(
+                (
+                  c,
+                ) => `<article class="card${st.done.has(c.id) ? " done" : ""}" style="--h:${c.h}">
+<div class="art">${c.e}</div><span class="tag">${c.c}</span>
+<button class="say" data-say="${c.w}" aria-label="Ouvir ${c.w}">🔊</button>
+<div class="body"><div class="top"><h3 class="word">${c.w}</h3></div>
+<p class="ask${st.flip.has(c.id) ? " ans" : ""}">${st.flip.has(c.id) ? c.t : "Você sabe o que significa?"}</p>
+<div class="act"><button data-flip="${c.id}">🔄 ${st.flip.has(c.id) ? "Ver pergunta" : "Virar card"}</button>
+<button class="ok" data-done="${c.id}" aria-label="Marcar como aprendido">✓</button></div></div></article>`,
+              )
+              .join("")
+          : '<p class="empty">Nenhum card nesta categoria.</p>';
+        $("ach").textContent = st.done.size + "/" + total;
+        $("prog").style.width = (st.done.size / total) * 100 + "%";
+      }
+      function toggle(s, k) {
+        s.has(k) ? s.delete(k) : s.add(k);
+      }
+      $("tabs").addEventListener("click", (e) => {
+        const b = e.target.closest(".tab");
+        if (!b) return;
+        st.level = b.dataset.level;
+        st.cat = "all";
+        st.order = [];
+        document
+          .querySelectorAll(".tab")
+          .forEach((t) => t.classList.toggle("on", t === b));
+        fill();
+        draw();
+      });
+      $("cat").addEventListener("change", (e) => {
+        st.cat = e.target.value;
+        draw();
+      });
+      $("shuffle").addEventListener("click", () => {
+        st.order = cards()
+          .map((c) => c.id)
+          .sort(() => Math.random() - 0.5);
+        draw();
+      });
+      $("grid").addEventListener("click", (e) => {
+        const f = e.target.closest("[data-flip]"),
+          d = e.target.closest("[data-done]"),
+          s = e.target.closest("[data-say]");
+        if (f) {
+          toggle(st.flip, f.dataset.flip);
+          draw();
+        } else if (d) {
+          toggle(st.done, d.dataset.done);
+          draw();
+        } else if (s && "speechSynthesis" in window) {
+          const u = new SpeechSynthesisUtterance(s.dataset.say);
+          u.lang = "en-US";
+          speechSynthesis.cancel();
+          speechSynthesis.speak(u);
+        }
+      });
+      fill();
+      draw();
+    </script>
+  </body>
+</html>
