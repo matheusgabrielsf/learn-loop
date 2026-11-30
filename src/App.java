@@ -1,21 +1,15 @@
-import java.util.ArrayList;
-
 public class App {
     public static void main(String[] args) {
-        ArrayList<Word> words = new ArrayList<>();
+        Vocabulary vocabulary = new Vocabulary();
 
-        words.add(new Word("house", "casa"));
-        words.add(new Word("dog", "cachorro"));
-        words.add(new Word("book", "livro"));
-        words.add(new Word("water", "água"));
-        words.add(new Word("juice", "suco"));
+        vocabulary.addWord("house", "casa");
+        vocabulary.addWord("dog", "cachorro");
+        vocabulary.addWord("book", "livro");
 
-        System.out.println("Total: " + words.size());
-        System.out.println(words.get(0).getPortuguese());
+        System.out.println("Total: " + vocabulary.size());
+        vocabulary.listWords();
 
-        for (Word word : words) {
-            System.out.println(word.getPortuguese());
-        }
-        System.out.println(words.get(words.size() - 1).getPortuguese());
+        System.out.println(vocabulary.translate("dog"));
+        System.out.println(vocabulary.translate("cat"));
     }
 }
