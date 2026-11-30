@@ -17,13 +17,12 @@ public class Vocabulary {
         return words.size();
     }
 
-        public String translate(String english) {
-    for (Word word : words) {
-        if (word.getEnglish().equals(english)) {
-            return word.getPortuguese();
+    public String translate(String english) {
+        for (Word word : words) {
+            if (word.getEnglish().equals(english)) {
+                return word.getPortuguese();
+            }
         }
-    }
-    return "Not found";
-
+        return "Not found";
     }
 }
