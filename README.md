@@ -1,4 +1,4 @@
-# LearnLoop
+# Learn Loop
 
 Plataforma de flashcards para aprender inglês de forma contínua, com palavras, frases e dicas organizadas em níveis. O projeto também é um laboratório para praticar Java do zero.
 
